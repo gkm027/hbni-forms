@@ -1,48 +1,33 @@
 %*****************************************************************************
 % FILE: main.tex
 % DESCRIPTION:
-%   LaTeX version of Progress Review Report document to be submitted by PhD 
+%   LaTeX version of Progress Review Report document to be submitted by PhD
 %   students of Homi Bhabha National Institute (HBNI) every year.
-% LAST REVISED: 01/2024
+% LAST REVISED: 12/2026
 %*****************************************************************************
 \documentclass[a4paper]{article}
-\usepackage{geometry}
-\usepackage{graphicx}
-\usepackage[table,xcdraw]{xcolor}
-\usepackage{enumitem}
-\usepackage{framed}
-\usepackage{titling}
-\usepackage{fullpage}
-\usepackage{lipsum}
+% Shared layout; also loads the student and committee details from
+% ../common/student.tex
+\input{../common/hbni}
+\geometry{margin=1in}   % 1-inch margins, as the fullpage package gave before
+\usepackage{lipsum}   % placeholder text only; remove once filled in
 
-\title{%
-    \vspace{-2cm}
-    \makebox[\textwidth][s]{%
-        \makebox[0pt][l]{%
-            \includegraphics[width=0.15\textwidth]{hbni_logo}}%
-            \hspace{3cm}
-            \begin{tabular}[b]{@{}c@{}}
-                \huge\textbf{\ Homi Bhabha National Institute} \\
-                \LARGE\textbf{Ph.D. PROGRAMME} \\
-                \Large\textbf{PROGRESS REVIEW
-                \thanks{ To be conducted only after a student has submitted a
-                    brief progress report to doctoral committee explaining
-                    progress made during the period in research, papers
-                    published, completed courses with marks obtained (taught
-                    courses, self-study courses, credit seminars) with
-                    appropriate certification thereof, pending courses and 
-                    work planned in next year. Report from the student should 
-                    be attached to the progress review report.}
-                REPORT.}
-            \end{tabular}%
-            \hfill
-    }%
+\hbnititle[-2cm]{%
+    \LARGE\textbf{Ph.D. PROGRAMME} \\
+    \Large\textbf{PROGRESS REVIEW
+    \thanks{ To be conducted only after a student has submitted a
+        brief progress report to doctoral committee explaining
+        progress made during the period in research, papers
+        published, completed courses with marks obtained (taught
+        courses, self-study courses, credit seminars) with
+        appropriate certification thereof, pending courses and
+        work planned in next year. Report from the student should
+        be attached to the progress review report.}
+    REPORT.}
 }
 
-\author{}
-\date{}
-
 \thanksmarkseries{arabic}
+\continuousmarks   % footnotes keep counting after the title's \thanks
 
 \begin{document}
 \maketitle
@@ -50,11 +35,11 @@
 
 \begin{framed}
 \begin{enumerate}[series=boxed]
-    \item \textbf{Name of the Student}: Mr. Raju Rastogi
-    \item \textbf{Name of the Constituent Institution}: Imperial College for Engineering, Delhi
-    \item \textbf{Enrolment No. and Date of Enrolment}: ENGF11201203289 / June 01, 2011
-    \item \textbf{Title of the Thesis}: Study and Analysis of Induction Motor
-    \item \textbf{OGCE}: Held on July 18, 2012
+    \item \textbf{Name of the Student}: \StudentName
+    \item \textbf{Name of the Constituent Institution}: \Institution
+    \item \textbf{Enrolment No. and Date of Enrolment}: \EnrolmentNo{} / \EnrolmentDate
+    \item \textbf{Title of the Thesis}: \ThesisTitle
+    \item \textbf{OGCE}: Held on \OGCEDate
     \item \textbf{Review Period and Date of Meeting}: 2011--2012 / Aug 13, 2012
 \end{enumerate}
 \end{framed}
@@ -77,27 +62,17 @@
 \begin{enumerate}[resume=boxed]
     \item \underline{\textbf{Future Guidelines}}: \\
         \lipsum[1]
-    \item \underline{\textbf{Next\footnotemark[2]{} Progress Report Due
-        on}}:\footnotetext[2]{One progress report per year is mandatory. Doctoral
-        committee can ask more frequent progress reports.} 2013
+    \item \underline{\textbf{Next Progress Report Due on}}\footnote{One
+        progress report per year is mandatory. Doctoral committee can ask
+        more frequent progress reports.}: 2013
 \end{enumerate}
 
 \begin{enumerate}[resume=boxed]
     \item \underline{\textbf{Doctoral Committee}}:
-    % To change doctoral committee member, edit table.tex file
-    \input{table.tex}
+    % Committee members are listed in ../common/student.tex
+    \committeetable
 \end{enumerate}
 
-\vspace{0.5cm}
-\begin{flushright}
-    \textbf{Signature of Dean--Academic with Date}
-\end{flushright}
-
-\vspace{0.5cm}
-To \\
-\hangindent=1cm Dean, HBNI
-
-\vspace{2cm}
-C.C. All monitoring committee members and reporting the student.
+\hbnisignoff[0.5cm][0.5cm][2cm]
 
 \end{document}

@@ -1,0 +1,30 @@
+%*****************************************************************************
+% FILE: student.tex
+% DESCRIPTION:
+%   Student and Doctoral Committee details shared by every form. Fill these
+%   in once; details that belong to a single form stay in that form's main.tex.
+%*****************************************************************************
+
+% ---- Student ----------------------------------------------------------------
+\newcommand{\StudentName}{Mr. Raju Rastogi}
+\newcommand{\Institution}{Imperial College for Engineering, Delhi}
+\newcommand{\EnrolmentNo}{ENGF11201203289}
+\newcommand{\EnrolmentDate}{June 01, 2011}
+\newcommand{\ThesisTitle}{Study and Analysis of Induction Motor}
+\newcommand{\BoardOfStudies}{Engineering Sciences}
+\newcommand{\OGCEDate}{July 18, 2012}
+
+% ---- Doctoral Committee -----------------------------------------------------
+% One \member{Name}{Email}{Designation} per row, in the order to be printed.
+% Rows are numbered automatically. Use \\ in the designation for a second
+% line, and leave name and email empty for a row to be filled in by hand.
+% End every line with % so no stray spaces get into the table.
+\newcommand{\CommitteeMembers}{%
+    \member{Dr. Name1}{name1@email.in}{Chairman}%
+    \member{Dr. Name2}{name2@email.in}{Guide \& Convener}%
+    \member{}{}{Co--Guide (if any) \\ Member}%
+    \member{Dr. Name3}{name3@email.in}{Member}%
+    \member{Dr. Name4}{name4@email.in}{Member}%
+    \member{Dr. Name5}{name5@email.in}{Member}%
+    \member{Dr. Name6}{name6@email.in}{Technology Adviser}%
+}

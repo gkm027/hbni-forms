@@ -1,0 +1,110 @@
+%*****************************************************************************
+% FILE: hbni.tex
+% DESCRIPTION:
+%   Layout shared by every HBNI form: packages, the logo/title block, the
+%   Doctoral Committee table, tick-box lists and the Dean sign-off. Load it in
+%   a form's preamble with \input{../common/hbni}, right after \documentclass.
+%   It also loads student.tex, so the student macros are available.
+%*****************************************************************************
+\makeatletter
+
+\newcommand{\commondir}{../common}
+
+\RequirePackage{geometry}       % forms adjust it with \geometry{...}
+\RequirePackage{graphicx}
+\RequirePackage[table]{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{framed}
+\RequirePackage{titling}
+\RequirePackage{amssymb}        % \square, \boxtimes
+\RequirePackage{array}
+\RequirePackage{tabularx}
+
+\input{\commondir/student}
+
+% ---- Title block ------------------------------------------------------------
+% \hbnititle[<space above>]{<lines under the institute name>}
+% The logo sits on the left; the institute name and the given lines are
+% centred to its right. Separate the lines with \\.
+\NewDocumentCommand{\hbnititle}{O{-1cm} m}{%
+    \title{%
+        \vspace{#1}%
+        \makebox[\textwidth][s]{%
+            \makebox[0pt][l]{%
+                \includegraphics[width=0.15\textwidth]{\commondir/logos/hbni_logo}}%
+            \hspace{3cm} %
+            \begin{tabular}[b]{@{}c@{}}
+                \huge\textbf{Homi Bhabha National Institute} \\
+                #2
+            \end{tabular}%
+            \hfill
+        }%
+    }%
+    \author{}%
+    \date{}%
+}
+
+% ---- Doctoral Committee table -------------------------------------------------
+% \committeetable prints the members listed in student.tex. It does not float,
+% so it stays where it is used (also inside a list item).
+\newcounter{hbnimember}
+\newcommand{\hbni@member}[3]{%
+    \stepcounter{hbnimember}\arabic{hbnimember}. &
+    \begin{tabular}[c]{@{}c@{}}#1\\\small\texttt{#2}\end{tabular} &
+    \begin{tabular}[c]{@{}c@{}}#3\end{tabular} & & \\ \hline
+}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}#1}
+\newcommand{\committeetable}{%
+    \par
+    \begin{center}
+        \renewcommand{\arraystretch}{1.15}%
+        \let\member\hbni@member
+        % tabularx typesets its body more than once, so the row counter is
+        % reset inside the first cell rather than before the table.
+        \begin{tabularx}{0.9\linewidth}{|c|C{X}|c|C{p{2.6cm}}|C{p{1.8cm}}|}
+            \hline
+            \rowcolor[HTML]{C0C0C0}
+            \setcounter{hbnimember}{0}\rule{0pt}{18pt}\large\textbf{S.No.} &
+            \large\textbf{Name} & \large\textbf{Designation} &
+            \large\textbf{Signature} & \large\textbf{Date} \\ \hline
+            \CommitteeMembers
+        \end{tabularx}
+    \end{center}
+}
+
+% ---- Tick-box list ------------------------------------------------------------
+% \begin{choices}[<n>] \item ... \item ... \end{choices}
+% Every item gets an empty box; item <n> gets a ticked box instead.
+% Leave out <n> (or give 0) to print all boxes empty, for ticking by hand.
+% Robust, so enumitem keeps it unexpanded until each \item; the counter is read
+% directly because enumitem redefines \value while it builds labels.
+\DeclareRobustCommand{\hbni@box}{%
+    \ifnum\csname c@\@enumctr\endcsname=\hbni@selected\relax
+        $\boxtimes$%
+    \else
+        $\square$%
+    \fi}
+\newenvironment{choices}[1][0]{%
+    \def\hbni@selected{#1}%
+    \begin{enumerate}[label=\hbni@box]%
+}{%
+    \end{enumerate}%
+}
+
+% ---- Sign-off -------------------------------------------------------------------
+% \hbnisignoff[<space above>][<space before "To">][<space before "C.C.">]
+\NewDocumentCommand{\hbnisignoff}{O{1cm} O{0pt} O{0pt}}{%
+    \vspace{#1}
+    \begin{flushright}
+        \textbf{Signature of Dean--Academic with Date}
+    \end{flushright}
+
+    \vspace{#2}
+    To \\
+    \hangindent=1cm Dean, HBNI
+
+    \vspace{#3}
+    C.C. All monitoring committee members and reporting the student.
+}
+
+\makeatother
