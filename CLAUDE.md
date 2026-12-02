@@ -32,6 +32,7 @@ The Makefile runs `latexmk -pdf` inside each form directory. The build must run 
 
 - The sample student (Mr. Raju Rastogi, etc.), the committee names and the `lipsum` text are placeholders.
 - In `progress_review_report`, the numbered items run across several `enumerate` environments that share numbering through enumitem's `series=boxed` / `resume=boxed`. A new numbered section needs `[resume=boxed]`. Its footnotes continue after the title's `\thanks` because of `\continuousmarks`.
-- Each `main.tex` starts with a header comment block (FILE / DESCRIPTION / AUTHOR / CONTACT / LAST REVISED). `new-form.sh` rewrites DESCRIPTION and LAST REVISED with awk, so keep that layout. Update `LAST REVISED` on substantive edits.
+- Each `main.tex` starts with a header comment block (FILE / DESCRIPTION / LAST REVISED). It carries no personal names or contact details. `new-form.sh` rewrites DESCRIPTION and LAST REVISED with awk, so keep that layout. Update `LAST REVISED` on substantive edits.
 - PDFs are not committed (`*.pdf` is in `.gitignore`). `previews/*.png` are committed instead and shown in the README. Rerun `make previews` after any change that alters the output and commit the images with the `.tex` change. A new form's pages need adding to the README's Preview table.
 - A new form needs a row in the README table.
+- The repository is MIT-licensed except the HBNI logo, which `LICENSE` and the README exclude. Keep that exclusion if the logo moves or another third-party asset is added.

@@ -71,3 +71,9 @@ previews/        PNG previews used in this README (make previews)
 Makefile
 new-form.sh
 ```
+
+## License
+
+The LaTeX sources, scripts and documentation are released under the [MIT License](LICENSE).
+
+The HBNI logo (`common/logos/hbni_logo.png`, also shown in the `previews/` images) is **not** covered by that licence. It belongs to Homi Bhabha National Institute and is included only so that the forms match the official layout.
