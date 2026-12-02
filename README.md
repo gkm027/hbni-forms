@@ -1,6 +1,6 @@
 # hbni-forms
 
-LaTeX versions of Ph.D. forms for Homi Bhabha National Institute (HBNI).
+LaTeX templates for Homi Bhabha National Institute (HBNI) Ph.D. forms: the OGCE report and the annual progress review report. Fill in your details once and build every form with `make`.
 
 | Form | Directory |
 |------|-----------|
